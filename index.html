@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karisma Komputer - Sistem Penjualan & Inventaris</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Link ke File CSS Terpisah -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-purple-50/50 text-slate-800 antialiased">
+
+  <!-- ==================== HALAMAN LOGIN ADMIN ==================== -->
+  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-purple-950 via-purple-900 to-indigo-950 p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-purple-200">
+      <div class="bg-gradient-to-r from-purple-700 to-indigo-700 p-8 text-center text-white">
+        <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-inner">
+          <i data-lucide="cpu" class="w-9 h-9 text-white"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">Karisma Komputer</h1>
+        <p class="text-purple-200 text-sm mt-1">Sistem Manajemen Penjualan & Inventaris</p>
+      </div>
+
+      <form id="login-form" class="p-8 space-y-5">
+        <div id="login-error" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span>Username atau Password salah!</span>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Username Admin</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-5 h-5 text-purple-500 absolute left-3.5 top-3"></i>
+            <input type="text" id="login-username" required placeholder="Masukkan username"
+              class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent transition">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-5 h-5 text-purple-500 absolute left-3.5 top-3"></i>
+            <input type="password" id="login-password" required placeholder="Masukkan password"
+              class="w-full pl-11 pr-11 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent transition">
+            <button type="button" id="toggle-password" class="absolute right-3.5 top-3 text-slate-400 hover:text-purple-600">
+              <i data-lucide="eye" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-800 hover:to-indigo-800 text-white font-bold rounded-xl shadow-lg shadow-purple-700/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-5 h-5"></i>
+          <span>Masuk ke Sistem</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APLIKASI UTAMA ==================== -->
+  <div id="main-app" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Top Navbar -->
+    <header class="lg:hidden bg-purple-950 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md no-print">
+      <div class="flex items-center gap-2.5">
+        <div class="p-2 bg-purple-700 rounded-lg">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+        </div>
+        <span class="font-bold text-lg tracking-tight">Karisma Komputer</span>
+      </div>
+      <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-purple-800">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </header>
+
+    <!-- Overlay Sidebar Mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden no-print"></div>
+
+    <!-- Sidebar Navigasi -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-gradient-to-b from-purple-950 via-purple-900 to-indigo-950 text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl no-print">
+      <div>
+        <!-- Brand Logo -->
+        <div class="p-6 border-b border-purple-800/60 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-purple-500 to-fuchsia-500 flex items-center justify-center shadow-lg">
+            <i data-lucide="cpu" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <h2 class="font-extrabold text-lg leading-tight">Karisma Komputer</h2>
+            <span class="text-xs text-purple-300">Admin Panel & POS</span>
+          </div>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <nav class="p-4 space-y-1.5">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span>Dashboard</span>
+          </button>
+          <button onclick="switchTab('produk')" data-tab="produk" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+            <i data-lucide="package" class="w-5 h-5"></i>
+            <span>Katalog Produk (20)</span>
+          </button>
+          <button onclick="switchTab('keluar')" data-tab="keluar" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+            <span>Transaksi Keluar (Jual)</span>
+          </button>
+          <button onclick="switchTab('masuk')" data-tab="masuk" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+            <i data-lucide="arrow-down-to-line" class="w-5 h-5"></i>
+            <span>Transaksi Masuk (Beli)</span>
+          </button>
+          <button onclick="switchTab('laporan')" data-tab="laporan" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition">
+            <i data-lucide="printer" class="w-5 h-5"></i>
+            <span>Cetak Laporan</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- User Info & Logout -->
+      <div class="p-4 border-t border-purple-800/60 space-y-3">
+        <div class="flex items-center gap-3 px-3 py-2 bg-purple-900/50 rounded-xl">
+          <div class="w-9 h-9 rounded-full bg-purple-600 flex items-center justify-center font-bold text-sm">AD</div>
+          <div>
+            <p class="text-sm font-bold">Admin</p>
+            <p class="text-xs text-purple-300">ID: 248111056</p>
+          </div>
+        </div>
+        <button onclick="logoutAdmin()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/20 hover:bg-red-600 text-red-200 hover:text-white text-sm font-semibold transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Keluar (Logout)</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 p-5 lg:p-8 overflow-y-auto">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="tab-dashboard" class="tab-content space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl lg:text-3xl font-extrabold text-purple-950">Dashboard Ringkasan</h1>
+            <p class="text-slate-500 text-sm">Pantau performa penjualan, restock, dan ketersediaan produk Karisma Komputer.</p>
+          </div>
+          <span id="current-date" class="text-xs font-semibold bg-purple-100 text-purple-800 px-3.5 py-2 rounded-full self-start"></span>
+        </div>
+
+        <!-- Kartu Statistik -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase">Total Penjualan</p>
+              <h3 id="stat-pendapatan" class="text-xl font-extrabold text-purple-950 mt-0.5">Rp 0</h3>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center">
+              <i data-lucide="trending-down" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase">Total Pembelian Stok</p>
+              <h3 id="stat-pengeluaran" class="text-xl font-extrabold text-fuchsia-900 mt-0.5">Rp 0</h3>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase">Jenis Produk</p>
+              <h3 id="stat-jenis-produk" class="text-xl font-extrabold text-indigo-950 mt-0.5">20 Produk</h3>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center">
+              <i data-lucide="boxes" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase">Total Unit Stok</p>
+              <h3 id="stat-total-stok" class="text-xl font-extrabold text-violet-950 mt-0.5">0 Unit</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aktivitas & Stok Menipis -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-purple-100 p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-bold text-lg text-purple-950">Transaksi Terbaru</h2>
+              <button onclick="switchTab('laporan')" class="text-xs font-semibold text-purple-700 hover:underline">Lihat Semua &rarr;</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr class="border-b border-purple-100 text-slate-500">
+                    <th class="pb-3 font-semibold">Tanggal</th>
+                    <th class="pb-3 font-semibold">Jenis</th>
+                    <th class="pb-3 font-semibold">Produk</th>
+                    <th class="pb-3 font-semibold text-right">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-transactions-body" class="divide-y divide-purple-50"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-purple-100 p-6">
+            <h2 class="font-bold text-lg text-purple-950 mb-4 flex items-center gap-2">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500"></i>
+              <span>Stok Terendah</span>
+            </h2>
+            <div id="low-stock-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: KATALOG PRODUK ==================== -->
+      <section id="tab-produk" class="tab-content hidden space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl lg:text-3xl font-extrabold text-purple-950">Katalog Produk Komputer</h1>
+            <p class="text-slate-500 text-sm">Kelola daftar produk, foto, harga jual, dan ketersediaan stok.</p>
+          </div>
+          <button onclick="openProductModal()" class="bg-purple-700 hover:bg-purple-800 text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-md shadow-purple-700/20 flex items-center gap-2 self-start">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Tambah Produk Baru</span>
+          </button>
+        </div>
+
+        <!-- Filter & Pencarian -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-purple-100 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+            <input type="text" id="search-product" oninput="renderProducts()" placeholder="Cari nama produk atau kode..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-600">
+          </div>
+          <select id="filter-category" onchange="renderProducts()" class="px-4 py-2.5 rounded-xl border border-purple-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-purple-600 bg-white">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Laptop">Laptop</option>
+            <option value="Komponen PC">Komponen PC</option>
+            <option value="Monitor">Monitor</option>
+            <option value="Aksesoris">Aksesoris</option>
+            <option value="Storage">Storage</option>
+            <option value="Jaringan & Printer">Jaringan & Printer</option>
+          </select>
+        </div>
+
+        <!-- Grid Produk -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      </section>
+
+      <!-- ==================== TAB 3: TRANSAKSI KELUAR (PENJUALAN) ==================== -->
+      <section id="tab-keluar" class="tab-content hidden space-y-6">
+        <div>
+          <h1 class="text-2xl lg:text-3xl font-extrabold text-purple-950">Transaksi Keluar (Penjualan)</h1>
+          <p class="text-slate-500 text-sm">Input penjualan barang ke pelanggan (stok otomatis berkurang).</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <form id="form-transaksi-keluar" class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 space-y-4">
+            <h2 class="font-bold text-lg text-purple-900 border-b border-purple-100 pb-3">Form Kasir Penjualan</h2>
+            
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Pilih Produk</label>
+              <select id="keluar-produk" onchange="updateKeluarPreview()" required class="w-full p-2.5 rounded-xl border border-purple-200 text-sm focus:ring-2 focus:ring-purple-600"></select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Pembeli / Pelanggan</label>
+              <input type="text" id="keluar-pihak" required placeholder="Contoh: Budi Santoso / Umum"
+                class="w-full p-2.5 rounded-xl border border-purple-200 text-sm focus:ring-2 focus:ring-purple-600">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Jumlah Beli</label>
+                <input type="number" id="keluar-qty" min="1" value="1" oninput="updateKeluarPreview()" required
+                  class="w-full p-2.5 rounded-xl border border-purple-200 text-sm focus:ring-2 focus:ring-purple-600">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Tanggal</label>
+                <input type="date" id="keluar-tanggal" required
+                  class="w-full p-2.5 rounded-xl border border-purple-200 text-sm focus:ring-2 focus:ring-purple-600">
+              </div>
+            </div>
+
+            <div class="p-4 bg-purple-50 rounded-xl border border-purple-200 space-y-1">
+              <div class="flex justify-between text-xs text-slate-600">
+                <span>Harga Satuan:</span>
+                <span id="keluar-harga-satuan" class="font-semibold">Rp 0</span>
+              </div>
+              <div class="flex justify-between text-xs text-slate-600">
+                <span>Sisa Stok Tersedia:</span>
+                <span id="keluar-stok-tersedia" class="font-semibold">0 Unit</span>
+              </div>
+              <div class="flex justify-between text-base font-extrabold text-purple-900 pt-2 border-t border-purple-200">
+                <span>Total Bayar:</span>
+                <span id="keluar-total">Rp 0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-xl shadow-md transition">
+              Simpan Transaksi Penjualan
+            </button>
+          </form>
+
+          <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-purple-100">
+            <h2 class="font-bold text-lg text-purple-900 mb-4">Riwayat Transaksi Keluar</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr class="bg-purple-50 text-purple-900">
+                    <th class="p-3 rounded-l-lg">Tanggal</th>
+                    <th class="p-3">Pelanggan</th>
+                    <th class="p-3">Produk</th>
+                    <th class="p-3 text-center">Qty</th>
+                    <th class="p-3 text-right rounded-r-lg">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="table-keluar-body" class="divide-y divide-purple-50"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: TRANSAKSI MASUK (RESTOCK) ==================== -->
+      <section id="tab-masuk" class="tab-content hidden space-y-6">
+        <div>
+          <h1 class="text-2xl lg:text-3xl font-extrabold text-purple-950">Transaksi Masuk (Restock Supplier)</h1>
+          <p class="text-slate-500 text-sm">Catat barang masuk dari distributor/supplier (stok otomatis bertambah).</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <form id="form-transaksi-masuk" class="bg-white p-6 rounded-2xl shadow-sm border border-purple-100 space-y-4">
+            <h2 class="font-bold text-lg text-purple-900 border-b border-purple-100 pb-3">Form Barang Masuk</h2>
+            
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Pilih Produk</label>
+              <select id="masuk-produk" onchange="updateMasukPreview()" required class="w-full p-2.5 rounded-xl border border-purple-200 text-sm focus:ring-2 focus:ring-purple-600"></select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Supplier / Distributor</label>
+              <input type="text" id="masuk-pihak" required placeholder="Contoh: PT. Astra Tech Indonesia"
+                class="w-full p-2.5 rounded-xl border border-purple-200 text-sm focus:ring-2 focus:ring-purple-600">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Jumlah Masuk</label>
+                <input type="number" id="masuk-qty" min="1" value="5" oninput="updateMasukPreview()" required
+                  class="w-full p-2.5 rounded-xl border border-purple-200 text-sm focus:ring-2 focus:ring-purple-600">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Tanggal</label>
+                <input type="date" id="masuk-tanggal" required
+                  class="w-full p-2.5 rounded-xl border border-purple-200 text-sm focus:ring-2 focus:ring-purple-600">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Harga Beli Satuan (Modal)</label>
+              <input type="number" id="masuk-harga" min="1000" step="1000" oninput="updateMasukPreview()" required
+                class="w-full p-2.5 rounded-xl border border-purple-200 text-sm focus:ring-2 focus:ring-purple-600">
+            </div>
+
+            <div class="p-4 bg-fuchsia-50 rounded-xl border border-fuchsia-200 flex justify-between text-base font-extrabold text-fuchsia-950">
+              <span>Total Biaya Beli:</span>
+              <span id="masuk-total">Rp 0</span>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-fuchsia-700 hover:bg-fuchsia-800 text-white font-bold rounded-xl shadow-md transition">
+              Simpan Barang Masuk
+            </button>
+          </form>
+
+          <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-purple-100">
+            <h2 class="font-bold text-lg text-purple-900 mb-4">Riwayat Transaksi Masuk</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr class="bg-fuchsia-50 text-fuchsia-950">
+                    <th class="p-3 rounded-l-lg">Tanggal</th>
+                    <th class="p-3">Supplier</th>
+                    <th class="p-3">Produk</th>
+                    <th class="p-3 text-center">Qty</th>
+                    <th class="p-3 text-right rounded-r-lg">Total Modal</th>
+                  </tr>
+                </thead>
+                <tbody id="table-masuk-body" class="divide-y divide-purple-50"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: CETAK LAPORAN ==================== -->
+      <section id="tab-laporan" class="tab-content hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+          <div>
+            <h1 class="text-2xl lg:text-3xl font-extrabold text-purple-950">Cetak Laporan Toko</h1>
+            <p class="text-slate-500 text-sm">Pilih jenis laporan yang ingin dicetak atau disimpan sebagai PDF.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <select id="report-type" onchange="renderReport()" class="px-4 py-2.5 rounded-xl border border-purple-300 bg-white text-sm font-semibold text-purple-950 focus:ring-2 focus:ring-purple-600">
+              <option value="semua">Semua Transaksi (Masuk & Keluar)</option>
+              <option value="keluar">Laporan Transaksi Keluar (Penjualan)</option>
+              <option value="masuk">Laporan Transaksi Masuk (Restock)</option>
+              <option value="stok">Laporan Stok Produk Akhir</option>
+            </select>
+            <button onclick="window.print()" class="bg-purple-700 hover:bg-purple-800 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md flex items-center gap-2">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Cetak Laporan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Dokumen Cetak -->
+        <div id="print-area" class="bg-white p-8 rounded-2xl shadow-sm border border-purple-200">
+          <!-- Kop Surat -->
+          <div class="border-b-4 border-purple-800 pb-5 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-purple-800 text-white flex items-center justify-center font-extrabold text-2xl">KK</div>
+              <div>
+                <h2 class="text-2xl font-extrabold text-purple-950 uppercase tracking-wide">Karisma Komputer</h2>
+                <p class="text-xs text-slate-600">Pusat Penjualan Laptop, Rakitan PC & Aksesoris Komputer Terlengkap</p>
+                <p class="text-xs text-slate-500">Telp: (021) 8899-7766 | Email: admin@karismakomputer.id</p>
+              </div>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="inline-block px-3 py-1 bg-purple-100 text-purple-900 font-bold text-xs rounded-full uppercase" id="report-badge">LAPORAN TRANSAKSI</span>
+              <p class="text-xs text-slate-500 mt-1">Dicetak pada: <span id="report-print-date" class="font-semibold"></span></p>
+            </div>
+          </div>
+
+          <h3 id="report-title" class="text-lg font-bold text-center text-purple-950 mb-4 uppercase">Laporan Seluruh Transaksi</h3>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead id="report-thead" class="bg-purple-900 text-white"></thead>
+              <tbody id="report-tbody" class="divide-y divide-purple-100 border-b border-purple-300"></tbody>
+              <tfoot id="report-tfoot" class="bg-purple-50 font-bold text-purple-950"></tfoot>
+            </table>
+          </div>
+
+          <div class="mt-12 flex justify-end">
+            <div class="text-center w-48">
+              <p class="text-xs text-slate-600 mb-14">Mengetahui, Admin Toko</p>
+              <p class="text-sm font-bold text-purple-950 border-t border-slate-400 pt-1">Admin (248111056)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH / EDIT PRODUK ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-purple-200 space-y-4">
+      <div class="flex justify-between items-center border-b border-purple-100 pb-3">
+        <h3 id="modal-title" class="font-extrabold text-lg text-purple-950">Tambah Produk Baru</h3>
+        <button onclick="closeProductModal()" class="text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-product" class="space-y-3.5">
+        <input type="hidden" id="prod-id">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nama Produk</label>
+          <input type="text" id="prod-nama" required class="w-full p-2.5 rounded-xl border border-purple-200 text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Kategori</label>
+            <select id="prod-kategori" class="w-full p-2.5 rounded-xl border border-purple-200 text-sm bg-white">
+              <option value="Laptop">Laptop</option>
+              <option value="Komponen PC">Komponen PC</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Aksesoris">Aksesoris</option>
+              <option value="Storage">Storage</option>
+              <option value="Jaringan & Printer">Jaringan & Printer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Stok Awal</label>
+            <input type="number" id="prod-stok" min="0" required class="w-full p-2.5 rounded-xl border border-purple-200 text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Harga Jual (Rp)</label>
+          <input type="number" id="prod-harga" min="1000" required class="w-full p-2.5 rounded-xl border border-purple-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">URL Foto Produk</label>
+          <input type="url" id="prod-foto" required placeholder="https://..." class="w-full p-2.5 rounded-xl border border-purple-200 text-sm">
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-sm font-bold">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Link ke File JavaScript Terpisah -->
+  <script src="script.js"></script>
+</body>
+</html>

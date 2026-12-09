@@ -1,0 +1,88 @@
+/* Pengaturan Font Utama */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Navigasi Sidebar Aktif */
+.nav-btn {
+  color: #e9d5ff; /* purple-200 */
+}
+
+.nav-btn:hover {
+  background-color: rgba(126, 34, 206, 0.45);
+  color: #ffffff;
+}
+
+.nav-btn.active {
+  background: linear-gradient(90deg, #9333ea 0%, #6366f1 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(147, 51, 234, 0.4);
+}
+
+/* Custom Scrollbar Warna Ungu */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf5ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c084fc;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9333ea;
+}
+
+/* Animasi Transisi Kartu Produk */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(88, 28, 135, 0.18);
+}
+
+/* Pengaturan Khusus Cetak Laporan (Print) */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print,
+  aside,
+  header {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  #tab-laporan {
+    display: block !important;
+  }
+
+  #print-area {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+}
